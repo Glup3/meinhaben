@@ -24,6 +24,10 @@ or MCP endpoint.
 For clients that forward those environment variables, replace the checkout path
 in this configuration. The equivalent command from the repo is `pnpm --silent run mcp`.
 
+Codex loads the project-scoped entry from `.codex/config.toml`. The backend URL
+and seller credentials belong in the private user-level `~/.codex/config.toml`
+under `[mcp_servers.meinhaben.env]`; do not commit credentials to this repo.
+
 ```json
 {
   "mcpServers": {
