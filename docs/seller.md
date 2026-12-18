@@ -24,9 +24,22 @@ or MCP endpoint.
 For clients that forward those environment variables, replace the checkout path
 in this configuration. The equivalent command from the repo is `pnpm --silent run mcp`.
 
-Codex loads the project-scoped entry from `.codex/config.toml`. The backend URL
-and seller credentials belong in the private user-level `~/.codex/config.toml`
-under `[mcp_servers.meinhaben.env]`; do not commit credentials to this repo.
+Codex loads the project-scoped entry from `.codex/config.toml`, which starts
+`scripts/mcp-codex.sh`. The script decrypts seller credentials stored with
+`systemd-creds` under `~/.config/meinhaben/mcp-credentials` when it starts the
+MCP server. Create the credential key and encrypt source files containing the
+seller email and password with:
+
+```sh
+mkdir -p ~/.config/meinhaben/mcp-credentials
+chmod 700 ~/.config/meinhaben/mcp-credentials
+systemd-creds setup
+systemd-creds --with-key=host --name=meinhaben-seller_email encrypt /path/to/seller_email ~/.config/meinhaben/mcp-credentials/seller_email.cred
+systemd-creds --with-key=host --name=meinhaben-seller_password encrypt /path/to/seller_password ~/.config/meinhaben/mcp-credentials/seller_password.cred
+chmod 600 ~/.config/meinhaben/mcp-credentials/*.cred
+```
+
+Keep the credential files private and do not commit them.
 
 ```json
 {

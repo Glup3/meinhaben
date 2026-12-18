@@ -1,4 +1,4 @@
 [mcp_servers.meinhaben]
-command = "pnpm"
-args = ["--silent", "run", "mcp"]
+command = "sh"
+args = ["scripts/mcp-codex.sh"]
 cwd = "."
